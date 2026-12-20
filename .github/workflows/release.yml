@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
 
       - name: Set up Rust
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@v1.0.7
         with:
           toolchain: stable
           override: true
@@ -46,7 +46,7 @@ jobs:
           echo "SHASUM=$SHASUM" >> $GITHUB_OUTPUT
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           tag_name: ${{ steps.extract_version.outputs.VERSION }}
           files: target/release/dotprint-${{ steps.extract_version.outputs.VERSION }}-x86_64-apple-darwin.tar.gz
@@ -61,7 +61,7 @@ jobs:
 
     steps:
       - name: Checkout homebrew-tap repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           repository: mani3/homebrew-dotprint
           token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
